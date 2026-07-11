@@ -1,0 +1,1915 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REVIVE - Prototipo Interactivo Premium</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome para Iconos -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        revive: {
+                            dark: '#0B2516',
+                            medium: '#163F26',
+                            brand: '#3E8E41',
+                            light: '#4E9F3D',
+                            accent: '#D8B257',
+                            soft: '#F4F7F5'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Custom scrollbar for mobile preview container */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Custom animations */
+        @keyframes pulse-soft {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.85; transform: scale(0.98); }
+        }
+        .animate-pulse-soft {
+            animation: pulse-soft 3s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen font-sans flex flex-col overflow-x-hidden antialiased selection:bg-revive-brand selection:text-white">
+
+    <!-- MAIN CONTENT GRID -->
+    <main class="flex-1 max-w-7xl w-full mx-auto p-4 md:p-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center justify-center">
+
+        <!-- Center Panel: Interactive Smartphone -->
+        <div class="col-span-12 flex justify-center py-2">
+            
+            <!-- Smartphone Shell Container -->
+            <div class="relative w-full max-w-[375px] bg-[#0c0f0d] p-3 rounded-[44px] shadow-2xl border-4 border-slate-800 shadow-revive-brand/5 ring-1 ring-white/5">
+                
+                <!-- Dynamic Notch/Island -->
+                <div class="absolute top-5 left-1/2 -translate-x-1/2 w-32 h-6 bg-black rounded-full z-50 flex items-center justify-between px-3">
+                    <div class="w-2.5 h-2.5 rounded-full bg-slate-900/80"></div>
+                    <div class="w-8 h-1 bg-slate-900/80 rounded-full"></div>
+                    <div class="w-2.5 h-2.5 rounded-full bg-blue-900/40 border border-blue-500/20"></div>
+                </div>
+
+                <!-- Screen Wrapper (Phone Resolution Ratio) -->
+                <div class="relative rounded-[36px] bg-[#f9fafb] text-slate-900 overflow-hidden w-full h-[690px] flex flex-col select-none border border-black/10">
+                    
+                    <!-- App Top Status Bar -->
+                    <div class="h-10 pt-4 px-6 flex justify-between items-center text-xs font-bold text-slate-800 z-40 shrink-0 select-none bg-transparent" id="statusBar">
+                        <span id="phone-time">11:23 AM</span>
+                        <div class="flex items-center gap-1.5">
+                            <i class="fa-solid fa-signal text-[10px]"></i>
+                            <i class="fa-solid fa-wifi text-[10px]"></i>
+                            <div class="flex items-center gap-0.5 border border-slate-800/80 rounded-sm px-0.5 py-px text-[8px]">
+                                <span class="bg-slate-800 w-3 h-1.5 rounded-2xs"></span>
+                                <span class="text-[8px]">100%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- --------------------------------------- -->
+                    <!-- APP SCREENS CONTAINER (Dynamic Views) -->
+                    <!-- --------------------------------------- -->
+                    <div class="flex-1 overflow-y-auto no-scrollbar relative flex flex-col" id="appBody">
+                        
+                        <!-- SCREEN 1: SPLASH (Optimized with green button for Log In and adjusted spacing) -->
+                        <div id="screen-1" class="absolute inset-0 bg-revive-dark text-white flex flex-col justify-between p-6 pb-8 z-10 transition-all duration-300">
+                            <!-- SVG Decorative Leaves/Haze background -->
+                            <div class="absolute inset-0 opacity-15 mix-blend-overlay pointer-events-none bg-[radial-gradient(circle_at_center,rgba(78,159,61,0.4)_0%,transparent_70%)]"></div>
+                            
+                            <!-- Header / Logo -->
+                            <div class="text-center mt-8 relative z-10">
+                                <span class="text-revive-accent text-sm tracking-[0.25em] font-bold block mb-1.5">REVIVE</span>
+                                <span class="text-[10px] text-revive-light font-bold block uppercase border-t border-b border-revive-light/30 py-1 w-max mx-auto px-5">BEBIDA FUNCIONAL NATURAL</span>
+                            </div>
+
+                            <!-- Can Presentation Graphic -->
+                            <div class="my-auto flex flex-col items-center justify-center relative z-10 text-center px-4 py-2">
+                                <h2 class="font-serif text-2xl font-bold tracking-tight text-white leading-tight mb-2">
+                                    NATURALEZA<br>QUE TE <span class="text-revive-accent">LEVANTA</span>
+                                </h2>
+                                <p class="text-xs text-slate-300 font-light mb-6 px-4">
+                                    Ingredientes funcionales para tu mejor mañana.
+                                </p>
+                                
+                                <!-- Sleek SVG REVIVE Can Mockup -->
+                                <div class="relative w-32 h-60 group drop-shadow-[0_20px_35px_rgba(0,0,0,0.6)] transform hover:scale-105 transition-all duration-300 animate-pulse-soft">
+                                    <div class="absolute inset-0 bg-gradient-to-r from-revive-medium to-revive-dark rounded-2xl border border-revive-accent/30 flex flex-col justify-between p-3.5 overflow-hidden shadow-inner">
+                                        <!-- Can Top Rim -->
+                                        <div class="absolute -top-1 left-2 right-2 h-2.5 bg-gradient-to-b from-slate-400 to-slate-200 rounded-b-md"></div>
+                                        
+                                        <!-- Can Label Content -->
+                                        <div class="mt-4 text-center">
+                                            <div class="text-[7px] text-revive-accent tracking-[0.2em] uppercase font-bold">REVIVE</div>
+                                            <!-- Simple leaf/nature icon SVG inside can -->
+                                            <svg class="w-7 h-7 mx-auto text-revive-light my-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"></path>
+                                            </svg>
+                                            <div class="text-sm font-serif font-bold tracking-widest text-white mt-1">REVIVE</div>
+                                            <div class="text-[6px] text-slate-300 tracking-wider mt-0.5">BEBIDA FUNCIONAL NATURAL</div>
+                                        </div>
+
+                                        <!-- Mountains vector decoration at the bottom -->
+                                        <div class="w-full h-10 opacity-20 bg-no-repeat bg-bottom relative mt-auto flex items-end">
+                                            <svg class="w-full text-revive-accent fill-current" viewBox="0 0 100 30" preserveAspectRatio="none">
+                                                <polygon points="0,30 20,10 45,25 70,5 100,30"/>
+                                            </svg>
+                                        </div>
+
+                                        <!-- Highlight Overlay -->
+                                        <div class="absolute top-0 bottom-0 left-1/4 w-4 bg-white/10 skew-x-12 blur-xs"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Welcome Actions (Optimized with a green-gradient login button) -->
+                            <div class="space-y-4 mb-4 relative z-10 flex flex-col items-center justify-center">
+                                <button onclick="setScreen(11)" class="w-4/5 bg-gradient-to-r from-revive-light to-revive-brand hover:from-revive-brand hover:to-revive-dark text-white font-bold py-3 px-4 rounded-xl shadow-lg shadow-revive-brand/25 transition-all text-xs tracking-wider uppercase text-center">
+                                    Iniciar sesión
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- SCREEN 11: INICIAR SESIÓN / FORMULARIO (With Forgot Password integration) -->
+                        <div id="screen-11" class="absolute inset-0 bg-slate-900 text-white flex flex-col justify-between p-6 z-0 opacity-0 pointer-events-none transition-all duration-300">
+                            <!-- Header Back Button -->
+                            <div class="flex justify-between items-center shrink-0">
+                                <button onclick="setScreen(1)" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-white/20 transition-all">
+                                    <i class="fa-solid fa-arrow-left text-xs"></i>
+                                </button>
+                                <span class="text-xs font-bold text-slate-300">Iniciar Sesión</span>
+                                <div class="w-8"></div>
+                            </div>
+
+                            <!-- Content/Inputs -->
+                            <div class="my-auto space-y-6">
+                                <div class="text-center">
+                                    <h2 class="font-serif text-xl font-bold tracking-tight text-white mb-1">¡Qué gusto verte!</h2>
+                                    <p class="text-[11px] text-slate-400">Ingresa tus datos para continuar con REVIVE</p>
+                                </div>
+
+                                <div class="space-y-3">
+                                    <div class="space-y-1">
+                                        <label class="text-[9px] font-bold text-slate-400 uppercase tracking-wider block">Correo Electrónico</label>
+                                        <input type="email" id="login-email" placeholder="sissy@email.com" class="w-full bg-slate-800/80 border border-slate-700 focus:border-revive-brand focus:ring-1 focus:ring-revive-brand rounded-xl px-3 py-2.5 text-xs text-white placeholder-slate-500 outline-none transition-all">
+                                    </div>
+                                    <div class="space-y-1">
+                                        <div class="flex justify-between items-center">
+                                            <label class="text-[9px] font-bold text-slate-400 uppercase tracking-wider block">Contraseña</label>
+                                            <button onclick="handleForgotPassword()" class="text-[9.5px] text-revive-accent hover:underline focus:outline-none bg-transparent border-0 py-0 px-1">¿Olvidaste tu contraseña?</button>
+                                        </div>
+                                        <input type="password" id="login-password" placeholder="••••••••" class="w-full bg-slate-800/80 border border-slate-700 focus:border-revive-brand focus:ring-1 focus:ring-revive-brand rounded-xl px-3 py-2.5 text-xs text-white placeholder-slate-500 outline-none transition-all">
+                                    </div>
+                                </div>
+
+                                <button onclick="handleLoginSubmit()" class="w-full bg-gradient-to-r from-revive-light to-revive-brand hover:from-revive-brand hover:to-revive-dark text-white font-bold py-3 px-4 rounded-xl shadow-lg transition-all text-xs tracking-wider uppercase">
+                                    Ingresar
+                                </button>
+                            </div>
+
+                            <!-- Footer/Registration trigger -->
+                            <div class="text-center pb-4 shrink-0 border-t border-slate-800/80 pt-4">
+                                <button onclick="setScreen(12)" class="text-[11px] text-revive-accent hover:underline tracking-wide font-medium">
+                                    ¿Primera vez? Regístrate
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- SCREEN 12: REGISTRO / FORMULARIO -->
+                        <div id="screen-12" class="absolute inset-0 bg-slate-900 text-white flex flex-col justify-between p-6 z-0 opacity-0 pointer-events-none transition-all duration-300">
+                            <!-- Header Back Button -->
+                            <div class="flex justify-between items-center shrink-0">
+                                <button onclick="setScreen(11)" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-white/20 transition-all">
+                                    <i class="fa-solid fa-arrow-left text-xs"></i>
+                                </button>
+                                <span class="text-xs font-bold text-slate-300">Crear Cuenta</span>
+                                <div class="w-8"></div>
+                            </div>
+
+                            <!-- Scrollable Inputs Form -->
+                            <div class="flex-1 overflow-y-auto no-scrollbar py-4 space-y-4">
+                                <div class="text-center">
+                                    <h2 class="font-serif text-lg font-bold tracking-tight text-white mb-0.5">Únete a REVIVE</h2>
+                                    <p class="text-[10px] text-slate-400">Regístrate para salvar tus mañanas</p>
+                                </div>
+
+                                <div class="space-y-3">
+                                    <div class="space-y-1">
+                                        <label class="text-[9px] font-bold text-slate-400 uppercase block">Nombre</label>
+                                        <input type="text" id="reg-name" placeholder="Sissy" class="w-full bg-slate-800/80 border border-slate-700 focus:border-revive-brand focus:ring-1 focus:ring-revive-brand rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 outline-none transition-all">
+                                    </div>
+                                    <div class="space-y-1">
+                                        <label class="text-[9px] font-bold text-slate-400 uppercase block">Apellido</label>
+                                        <input type="text" id="reg-surname" placeholder="García" class="w-full bg-slate-800/80 border border-slate-700 focus:border-revive-brand focus:ring-1 focus:ring-revive-brand rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 outline-none transition-all">
+                                    </div>
+                                    <div class="space-y-1">
+                                        <label class="text-[9px] font-bold text-slate-400 uppercase block">Teléfono</label>
+                                        <input type="tel" id="reg-phone" placeholder="987654321" class="w-full bg-slate-800/80 border border-slate-700 focus:border-revive-brand focus:ring-1 focus:ring-revive-brand rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 outline-none transition-all">
+                                    </div>
+                                    <div class="space-y-1">
+                                        <label class="text-[9px] font-bold text-slate-400 uppercase block">Correo Electrónico</label>
+                                        <input type="email" id="reg-email" placeholder="correo@ejemplo.com" class="w-full bg-slate-800/80 border border-slate-700 focus:border-revive-brand focus:ring-1 focus:ring-revive-brand rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 outline-none transition-all">
+                                    </div>
+                                    <div class="space-y-1">
+                                        <label class="text-[9px] font-bold text-slate-400 uppercase block">Contraseña</label>
+                                        <input type="password" id="reg-password" placeholder="••••••••" class="w-full bg-slate-800/80 border border-slate-700 focus:border-revive-brand focus:ring-1 focus:ring-revive-brand rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 outline-none transition-all">
+                                    </div>
+                                    <div class="space-y-1">
+                                        <label class="text-[9px] font-bold text-slate-400 uppercase block">Confirmar Contraseña</label>
+                                        <input type="password" id="reg-confirm-password" placeholder="••••••••" class="w-full bg-slate-800/80 border border-slate-700 focus:border-revive-brand focus:ring-1 focus:ring-revive-brand rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 outline-none transition-all">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Footer/CTA -->
+                            <div class="pt-3 shrink-0">
+                                <button onclick="handleRegisterSubmit()" class="w-full bg-gradient-to-r from-revive-light to-revive-brand hover:from-revive-brand hover:to-revive-dark text-white font-bold py-3 px-4 rounded-xl shadow-lg transition-all text-xs tracking-wider uppercase text-center">
+                                    Confirmar Registro
+                                </button>
+                                <p class="text-center text-[10px] text-slate-400 mt-2">
+                                    ¿Ya tienes cuenta? <button onclick="setScreen(11)" class="text-revive-accent hover:underline font-bold">Inicia Sesión</button>
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- SCREEN 2: INICIO / HOME -->
+                        <div id="screen-2" class="absolute inset-0 bg-slate-50 text-slate-800 flex flex-col z-0 opacity-0 pointer-events-none transition-all duration-300">
+                            <!-- Header inside phone app -->
+                            <div class="px-5 pt-3 pb-2 flex justify-between items-center bg-white border-b border-slate-100">
+                                <div>
+                                    <p class="text-[11px] text-slate-400">¡Hola, <span class="profile-name font-bold text-revive-dark">Sissy</span>! 👋</p>
+                                    <p class="text-xs font-bold text-slate-800">¿Listo para tu próxima experiencia?</p>
+                                </div>
+                                <button onclick="showAppNotification()" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center relative hover:bg-slate-200">
+                                    <i class="fa-regular fa-bell text-slate-600 text-sm"></i>
+                                    <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-red-500 rounded-full"></span>
+                                </button>
+                            </div>
+
+                            <!-- Screen Contents Wrapper (Scrollable) -->
+                            <div class="flex-1 overflow-y-auto p-4 space-y-4 no-scrollbar">
+                                
+                                <!-- Today State Banner -->
+                                <div class="bg-revive-dark text-white p-4 rounded-2xl flex items-center justify-between gap-3 shadow-md relative overflow-hidden">
+                                    <div class="z-10 flex-1">
+                                        <p class="text-[10px] text-revive-accent font-bold uppercase tracking-wider mb-0.5">Tu estado hoy</p>
+                                        <p class="text-base font-bold leading-tight">¡List@ para disfrutar!</p>
+                                        <p class="text-[10px] text-slate-300 font-light mt-1">Revive te acompaña en todo momento.</p>
+                                    </div>
+                                    <div class="relative z-10 w-12 h-20 shrink-0">
+                                        <!-- Mini Can visual -->
+                                        <div class="w-full h-full bg-gradient-to-b from-revive-light to-revive-dark border border-revive-accent/30 rounded-lg flex flex-col justify-center items-center p-1 shadow-md">
+                                            <span class="text-[5px] text-revive-accent font-bold tracking-widest leading-none">R</span>
+                                            <span class="text-[4px] text-white scale-75 uppercase">REVIVE</span>
+                                        </div>
+                                    </div>
+                                    <!-- Decorative subtle background circle -->
+                                    <div class="absolute -right-6 -bottom-6 w-24 h-24 bg-revive-brand/20 rounded-full blur-xl"></div>
+                                </div>
+
+                                <!-- Quick Shortcuts Grid -->
+                                <div>
+                                    <h3 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">Accesos rápidos</h3>
+                                    <div class="grid grid-cols-4 gap-2">
+                                        <button onclick="setScreen(10)" class="bg-white hover:bg-slate-100 p-2 rounded-xl border border-slate-100 text-center transition-all flex flex-col items-center justify-center shadow-2xs">
+                                            <div class="w-8 h-8 rounded-lg bg-orange-100 text-orange-600 flex items-center justify-center mb-1.5"><i class="fa-solid fa-wand-magic-sparkles text-xs"></i></div>
+                                            <span class="text-[9px] font-bold text-slate-700 leading-tight">Modo Fiesta</span>
+                                        </button>
+                                        <button onclick="setScreen(10); setTimeout(() => toggleFiestaTool('bac-tool'), 100);" class="bg-white hover:bg-slate-100 p-2 rounded-xl border border-slate-100 text-center transition-all flex flex-col items-center justify-center shadow-2xs">
+                                            <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center mb-1.5"><i class="fa-solid fa-calculator text-xs"></i></div>
+                                            <span class="text-[9px] font-bold text-slate-700 leading-tight">Calcular BAC</span>
+                                        </button>
+                                        <button onclick="setScreen(3)" class="bg-white hover:bg-slate-100 p-2 rounded-xl border border-slate-100 text-center transition-all flex flex-col items-center justify-center shadow-2xs">
+                                            <div class="w-8 h-8 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center mb-1.5"><i class="fa-solid fa-store text-xs"></i></div>
+                                            <span class="text-[9px] font-bold text-slate-700 leading-tight">Tienda</span>
+                                        </button>
+                                        <button onclick="setScreen(8)" class="bg-white hover:bg-slate-100 p-2 rounded-xl border border-slate-100 text-center transition-all flex flex-col items-center justify-center shadow-2xs">
+                                            <div class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-600 flex items-center justify-center mb-1.5"><i class="fa-solid fa-truck-fast text-xs"></i></div>
+                                            <span class="text-[9px] font-bold text-slate-700 leading-tight">Pedidos</span>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Featured Products Section -->
+                                <div>
+                                    <div class="flex justify-between items-center mb-2">
+                                        <h3 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Productos destacados</h3>
+                                        <button onclick="setScreen(3)" class="text-[10px] text-revive-brand font-bold hover:underline">Ver todo</button>
+                                    </div>
+
+                                    <!-- Horizontal grid for featured cards -->
+                                    <div class="grid grid-cols-2 gap-3" id="featured-products">
+                                        <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-2xs relative flex flex-col justify-between">
+                                            <div onclick="goToDetail('shot')" class="cursor-pointer">
+                                                <div class="h-20 bg-slate-50 rounded-lg flex items-center justify-center mb-2 relative overflow-hidden p-1">
+                                                    <!-- Mini can design -->
+                                                    <div class="w-7 h-14 bg-revive-dark border border-revive-accent/30 rounded-sm flex flex-col justify-between items-center p-0.5">
+                                                        <span class="text-[3px] text-revive-accent font-bold">R</span>
+                                                        <span class="text-[3px] text-slate-300">REVIVE</span>
+                                                    </div>
+                                                </div>
+                                                <h4 class="text-xs font-bold text-slate-800 leading-tight">REVIVE Shot</h4>
+                                                <p class="text-[10px] text-slate-500 mb-2">Botella única S/ 11.00</p>
+                                            </div>
+                                            <div class="flex justify-between items-center mt-auto">
+                                                <span class="text-xs font-bold text-revive-dark">S/ 11.00</span>
+                                                <button onclick="addToCart('shot', 1, event)" class="w-6 h-6 rounded-full bg-revive-brand text-white flex items-center justify-center hover:bg-revive-dark text-xs font-bold transition-all"><i class="fa-solid fa-plus"></i></button>
+                                            </div>
+                                        </div>
+
+                                        <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-2xs relative flex flex-col justify-between">
+                                            <div onclick="goToDetail('pack3')" class="cursor-pointer">
+                                                <div class="h-20 bg-slate-50 rounded-lg flex items-center justify-center mb-2 relative overflow-hidden p-1 gap-0.5">
+                                                    <!-- 3 mini cans overlapping -->
+                                                    <div class="w-5 h-10 bg-revive-medium border border-revive-accent/20 rounded-xs flex flex-col justify-center items-center p-0.5 transform -rotate-6 shadow-xs"></div>
+                                                    <div class="w-5.5 h-12 bg-revive-dark border border-revive-accent/30 rounded-xs flex flex-col justify-center items-center p-0.5 z-10 shadow-md"></div>
+                                                    <div class="w-5 h-10 bg-revive-medium border border-revive-accent/20 rounded-xs flex flex-col justify-center items-center p-0.5 transform rotate-6 shadow-xs"></div>
+                                                </div>
+                                                <h4 class="text-xs font-bold text-slate-800 leading-tight">Pack x3</h4>
+                                                <p class="text-[10px] text-slate-500 mb-2">Ahorro para el finde</p>
+                                            </div>
+                                            <div class="flex justify-between items-center mt-auto">
+                                                <span class="text-xs font-bold text-revive-dark">S/ 29.90</span>
+                                                <button onclick="addToCart('pack3', 1, event)" class="w-6 h-6 rounded-full bg-revive-brand text-white flex items-center justify-center hover:bg-revive-dark text-xs font-bold transition-all"><i class="fa-solid fa-plus"></i></button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Trust Banner / Brand Values -->
+                                <div class="bg-slate-100 p-3.5 rounded-xl border border-slate-200 flex flex-col gap-1 text-[11px] text-slate-600">
+                                    <div class="flex items-center gap-1.5 font-bold text-revive-dark">
+                                        <i class="fa-solid fa-shield-halved text-revive-brand"></i> Compra 100% Segura
+                                    </div>
+                                    <p class="font-light">Envíos rápidos a toda Lima Metropolitana.</p>
+                                </div>
+
+                            </div>
+
+                            <!-- Bottom Navigation -->
+                            <div class="app-nav shrink-0"></div>
+                        </div>
+
+                        <!-- SCREEN 3: TIENDA / CATALOGO -->
+                        <div id="screen-3" class="absolute inset-0 bg-slate-50 text-slate-800 flex flex-col z-0 opacity-0 pointer-events-none transition-all duration-300">
+                            <!-- Shop Header -->
+                            <div class="px-5 pt-3 pb-2 bg-white border-b border-slate-100">
+                                <h2 class="text-base font-bold text-slate-800">Tienda</h2>
+                                <!-- Search bar -->
+                                <div class="mt-2 relative">
+                                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-slate-400 text-xs"></i>
+                                    <input type="text" id="shop-search" oninput="filterProducts()" placeholder="Buscar productos..." class="w-full pl-8 pr-3 py-1.5 bg-slate-100 rounded-xl text-xs border-0 focus:ring-1 focus:ring-revive-brand focus:outline-none">
+                                </div>
+                                <!-- Category Pills -->
+                                <div class="flex gap-1.5 overflow-x-auto py-2.5 no-scrollbar">
+                                    <button onclick="filterCategory('all', this)" class="category-pill shrink-0 px-3 py-1 rounded-full bg-revive-dark text-white text-[10px] font-bold transition-all">Todos</button>
+                                    <button onclick="filterCategory('shots', this)" class="category-pill shrink-0 px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-[10px] font-bold hover:bg-slate-200 transition-all">Shots</button>
+                                    <button onclick="filterCategory('packs', this)" class="category-pill shrink-0 px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-[10px] font-bold hover:bg-slate-200 transition-all">Packs</button>
+                                    <button onclick="filterCategory('kits', this)" class="category-pill shrink-0 px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-[10px] font-bold hover:bg-slate-200 transition-all">Kits</button>
+                                    <button onclick="filterCategory('acc', this)" class="category-pill shrink-0 px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-[10px] font-bold hover:bg-slate-200 transition-all">Accesorios</button>
+                                </div>
+                            </div>
+
+                            <!-- Catalog Products Grid -->
+                            <div class="flex-1 overflow-y-auto p-4 no-scrollbar">
+                                <div class="grid grid-cols-2 gap-3" id="shop-items-grid">
+                                    <!-- Dynamic items list -->
+                                </div>
+                            </div>
+
+                            <!-- Bottom Navigation -->
+                            <div class="app-nav shrink-0"></div>
+                        </div>
+
+                        <!-- SCREEN 4: FICHA DE PRODUCTO -->
+                        <div id="screen-4" class="absolute inset-0 bg-slate-50 text-slate-800 flex flex-col z-0 opacity-0 pointer-events-none transition-all duration-300">
+                            <!-- Product Details Header -->
+                            <div class="px-4 py-3 flex justify-between items-center bg-white border-b border-slate-100 shrink-0">
+                                <button onclick="setScreen(3)" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-700 hover:bg-slate-200 transition-all">
+                                    <i class="fa-solid fa-arrow-left text-xs"></i>
+                                </button>
+                                <span class="text-xs font-bold text-slate-800">Detalle de Producto</span>
+                                <div class="flex gap-2">
+                                    <button onclick="toggleFav()" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-700 hover:bg-slate-200 transition-all">
+                                        <i id="fav-heart" class="fa-regular fa-heart text-xs text-red-500"></i>
+                                    </button>
+                                    <button onclick="shareProduct()" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-700 hover:bg-slate-200 transition-all">
+                                        <i class="fa-solid fa-share-nodes text-xs"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Product Details Content -->
+                            <div class="flex-1 overflow-y-auto p-5 space-y-4 no-scrollbar" id="detail-content">
+                                <!-- Loaded dynamically via JS -->
+                            </div>
+
+                            <!-- Bottom Navigation -->
+                            <div class="app-nav shrink-0"></div>
+                        </div>
+
+                        <!-- SCREEN 5: PERFIL DE USUARIO -->
+                        <div id="screen-5" class="absolute inset-0 bg-slate-50 text-slate-800 flex flex-col z-0 opacity-0 pointer-events-none transition-all duration-300">
+                            <!-- Profile Header -->
+                            <div class="px-5 pt-3 pb-3 bg-white border-b border-slate-100 flex justify-between items-center shrink-0">
+                                <span class="text-xs font-bold text-slate-800">Mi perfil</span>
+                                <button onclick="showConfigModal()" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center hover:bg-slate-200 text-slate-600">
+                                    <i class="fa-solid fa-gear text-xs"></i>
+                                </button>
+                            </div>
+
+                            <!-- Profile Content -->
+                            <div class="flex-1 overflow-y-auto p-4 space-y-4 no-scrollbar">
+                                
+                                <!-- User Card Info -->
+                                <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-2xs flex items-center gap-4">
+                                    <!-- Avatar visual -->
+                                    <div class="w-16 h-16 rounded-full bg-revive-dark/10 border-2 border-revive-brand flex items-center justify-center text-revive-brand font-bold text-2xl overflow-hidden shadow-inner relative">
+                                        <img src="https://placehold.co/150x150/163f26/d8b257?text=U" id="profile-avatar" class="absolute inset-0 w-full h-full object-cover">
+                                    </div>
+                                    <div class="flex-1 min-w-0">
+                                        <h3 class="text-base font-bold text-slate-800 profile-name leading-tight">Sissy</h3>
+                                        <p class="text-[11px] text-slate-400 truncate" id="profile-email-val">sissy@email.com</p>
+                                        
+                                        <!-- Points Badge -->
+                                        <div class="flex items-center gap-2 mt-2">
+                                            <span class="bg-revive-dark text-revive-accent text-[9px] font-bold px-2 py-0.5 rounded-full border border-revive-accent/30">Nivel Reviver</span>
+                                            <span class="text-[10px] text-revive-brand font-bold flex items-center gap-1">
+                                                <i class="fa-solid fa-star"></i> <span id="profile-points-val">120</span> pts
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Profile Options List -->
+                                <div class="bg-white rounded-2xl border border-slate-100 overflow-hidden shadow-2xs">
+                                    <button onclick="setScreen(8)" class="w-full px-4 py-3 flex items-center justify-between text-xs text-slate-700 hover:bg-slate-50 border-b border-slate-100 transition-all">
+                                        <span class="flex items-center gap-3"><i class="fa-solid fa-box text-revive-brand w-4"></i> Mis pedidos</span>
+                                        <i class="fa-solid fa-chevron-right text-[10px] text-slate-400"></i>
+                                    </button>
+                                    <button onclick="showProfileToast('direcciones')" class="w-full px-4 py-3 flex items-center justify-between text-xs text-slate-700 hover:bg-slate-50 border-b border-slate-100 transition-all">
+                                        <span class="flex items-center gap-3"><i class="fa-solid fa-location-dot text-revive-brand w-4"></i> Mis direcciones</span>
+                                        <i class="fa-solid fa-chevron-right text-[10px] text-slate-400"></i>
+                                    </button>
+                                    <button onclick="setScreen(7)" class="w-full px-4 py-3 flex items-center justify-between text-xs text-slate-700 hover:bg-slate-50 border-b border-slate-100 transition-all">
+                                        <span class="flex items-center gap-3"><i class="fa-solid fa-credit-card text-revive-brand w-4"></i> Métodos de pago</span>
+                                        <i class="fa-solid fa-chevron-right text-[10px] text-slate-400"></i>
+                                    </button>
+                                    <button onclick="showProfileToast('recompensas')" class="w-full px-4 py-3 flex items-center justify-between text-xs text-slate-700 hover:bg-slate-50 border-b border-slate-100 transition-all">
+                                        <span class="flex items-center gap-3"><i class="fa-solid fa-gift text-revive-brand w-4"></i> Mis recompensas</span>
+                                        <i class="fa-solid fa-chevron-right text-[10px] text-slate-400"></i>
+                                    </button>
+                                    <button onclick="showConfigModal()" class="w-full px-4 py-3 flex items-center justify-between text-xs text-slate-700 hover:bg-slate-50 border-b border-slate-100 transition-all">
+                                        <span class="flex items-center gap-3"><i class="fa-solid fa-sliders text-revive-brand w-4"></i> Configuración</span>
+                                        <i class="fa-solid fa-chevron-right text-[10px] text-slate-400"></i>
+                                    </button>
+                                    <button onclick="handleLogout()" class="w-full px-4 py-3 flex items-center justify-between text-xs text-red-600 hover:bg-red-50 transition-all">
+                                        <span class="flex items-center gap-3"><i class="fa-solid fa-right-from-bracket w-4"></i> Cerrar sesión</span>
+                                        <i class="fa-solid fa-chevron-right text-[10px] text-red-300"></i>
+                                    </button>
+                                </div>
+
+                                <!-- Secondary Peru Banner -->
+                                <div class="bg-gradient-to-r from-red-50 to-white p-3 rounded-xl border border-red-100 flex items-center justify-between animate-pulse-soft">
+                                    <div>
+                                        <p class="text-[10px] font-bold text-red-800">Hecho en el Perú 🇵🇪</p>
+                                        <p class="text-[9px] text-slate-500">Ingredientes premium andinos y de la selva.</p>
+                                    </div>
+                                    <i class="fa-solid fa-heart text-red-600 text-xs"></i>
+                                </div>
+
+                            </div>
+
+                            <!-- Bottom Navigation -->
+                            <div class="app-nav shrink-0"></div>
+                        </div>
+
+                        <!-- SCREEN 6: CARRITO DE COMPRAS -->
+                        <div id="screen-6" class="absolute inset-0 bg-slate-50 text-slate-800 flex flex-col z-0 opacity-0 pointer-events-none transition-all duration-300">
+                            <!-- Cart Header -->
+                            <div class="px-5 py-3 flex justify-between items-center bg-white border-b border-slate-100 shrink-0">
+                                <button onclick="setScreen(3)" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-700 hover:bg-slate-200 transition-all">
+                                    <i class="fa-solid fa-arrow-left text-xs"></i>
+                                </button>
+                                <span class="text-xs font-bold text-slate-800">Mi carrito</span>
+                                <button onclick="clearCart()" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center hover:bg-red-100 text-red-600 transition-all" title="Vaciar carrito">
+                                    <i class="fa-solid fa-trash-can text-xs"></i>
+                                </button>
+                            </div>
+
+                            <!-- Cart Items List -->
+                            <div class="flex-1 overflow-y-auto p-4 space-y-3 no-scrollbar" id="cart-list-container">
+                                <!-- Rendered dynamically inside JS -->
+                            </div>
+
+                            <!-- Cart Footer Details & CTA -->
+                            <div class="p-4 bg-white border-t border-slate-100 space-y-3 shrink-0">
+                                <div class="space-y-1.5 text-xs text-slate-600">
+                                    <div class="flex justify-between">
+                                        <span>Subtotal</span>
+                                        <span class="font-semibold text-slate-800" id="cart-subtotal">S/ 0.00</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span>Envío</span>
+                                        <span class="font-semibold text-slate-800" id="cart-shipping">S/ 6.90</span>
+                                    </div>
+                                    <hr class="border-slate-100">
+                                    <div class="flex justify-between text-sm font-bold text-slate-800">
+                                        <span>Total</span>
+                                        <span class="text-revive-dark" id="cart-total">S/ 6.90</span>
+                                    </div>
+                                </div>
+                                <button onclick="checkoutCart()" class="w-full bg-revive-brand hover:bg-revive-dark text-white font-bold py-3 px-4 rounded-xl shadow-md text-xs transition-all flex items-center justify-center gap-2">
+                                    Continuar compra <i class="fa-solid fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- SCREEN 7: PAGO / FORMAS DE PAGO -->
+                        <div id="screen-7" class="absolute inset-0 bg-slate-50 text-slate-800 flex flex-col z-0 opacity-0 pointer-events-none transition-all duration-300">
+                            <!-- Payment Header -->
+                            <div class="px-5 py-3 flex justify-between items-center bg-white border-b border-slate-100 shrink-0">
+                                <button onclick="setScreen(6)" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-700 hover:bg-slate-200 transition-all">
+                                    <i class="fa-solid fa-arrow-left text-xs"></i>
+                                </button>
+                                <span class="text-xs font-bold text-slate-800">Método de pago</span>
+                                <div class="w-8"></div>
+                            </div>
+
+                            <!-- Payment Options Screen Content -->
+                            <div class="flex-1 overflow-y-auto p-4 space-y-4 no-scrollbar">
+                                <h3 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Selecciona tu forma de pago</h3>
+                                
+                                <div class="space-y-2">
+                                    <!-- Card option -->
+                                    <label class="bg-white p-3.5 rounded-xl border border-slate-200 hover:border-revive-brand flex items-center justify-between cursor-pointer transition-all">
+                                        <div class="flex items-center gap-3">
+                                            <input type="radio" name="payment-method" value="card" checked class="text-revive-brand focus:ring-revive-brand">
+                                            <div>
+                                                <p class="text-xs font-bold text-slate-800 flex items-center gap-2">
+                                                    Tarjeta de crédito / débito
+                                                </p>
+                                                <div class="flex gap-2 mt-1">
+                                                    <span class="text-[9px] bg-slate-100 px-1.5 py-0.5 rounded text-blue-800 font-bold"><i class="fa-brands fa-cc-visa"></i> Visa</span>
+                                                    <span class="text-[9px] bg-slate-100 px-1.5 py-0.5 rounded text-red-800 font-bold"><i class="fa-brands fa-cc-mastercard"></i> Mastercard</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <i class="fa-solid fa-credit-card text-slate-400"></i>
+                                    </label>
+
+                                    <!-- Yape option -->
+                                    <label class="bg-white p-3.5 rounded-xl border border-slate-200 hover:border-revive-brand flex items-center justify-between cursor-pointer transition-all">
+                                        <div class="flex items-center gap-3">
+                                            <input type="radio" name="payment-method" value="yape" class="text-revive-brand focus:ring-revive-brand">
+                                            <div>
+                                                <p class="text-xs font-bold text-slate-800">Yape</p>
+                                                <p class="text-[10px] text-slate-400">Pago móvil ultra-rápido</p>
+                                            </div>
+                                        </div>
+                                        <span class="text-[10px] bg-purple-100 text-purple-700 px-2 py-0.5 rounded-full font-bold">Yape</span>
+                                    </label>
+
+                                    <!-- Plin option -->
+                                    <label class="bg-white p-3.5 rounded-xl border border-slate-200 hover:border-revive-brand flex items-center justify-between cursor-pointer transition-all">
+                                        <div class="flex items-center gap-3">
+                                            <input type="radio" name="payment-method" value="plin" class="text-revive-brand focus:ring-revive-brand">
+                                            <div>
+                                                <p class="text-xs font-bold text-slate-800">Plin</p>
+                                                <p class="text-[10px] text-slate-400">Transferencia rápida</p>
+                                            </div>
+                                        </div>
+                                        <span class="text-[10px] bg-teal-100 text-teal-700 px-2 py-0.5 rounded-full font-bold">Plin</span>
+                                    </label>
+
+                                    <!-- Bank transfer option -->
+                                    <label class="bg-white p-3.5 rounded-xl border border-slate-200 hover:border-revive-brand flex items-center justify-between cursor-pointer transition-all">
+                                        <div class="flex items-center gap-3">
+                                            <input type="radio" name="payment-method" value="bank" class="text-revive-brand focus:ring-revive-brand">
+                                            <div>
+                                                <p class="text-xs font-bold text-slate-800">Transferencia bancaria</p>
+                                                <p class="text-[10px] text-slate-400">BVA, BCP, Interbank o Scotiabank</p>
+                                            </div>
+                                        </div>
+                                        <i class="fa-solid fa-building-columns text-slate-400"></i>
+                                    </label>
+                                </div>
+
+                                <!-- Secure seal -->
+                                <div class="bg-revive-dark/5 p-3 rounded-xl border border-revive-dark/10 flex gap-2.5 items-center">
+                                    <i class="fa-solid fa-lock text-revive-brand text-xs"></i>
+                                    <p class="text-[10px] text-slate-500 font-light leading-snug">
+                                        Tus datos están protegidos con encriptación de grado militar SSL de 256 bits.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Bottom Buy Actions -->
+                            <div class="p-4 bg-white border-t border-slate-100 shrink-0">
+                                <button onclick="processPayment()" id="pay-cta-btn" class="w-full bg-revive-brand hover:bg-revive-dark text-white font-bold py-3.5 px-4 rounded-xl shadow-md text-xs transition-all">
+                                    Pagar S/ <span id="payment-amount-label">97.70</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- SCREEN 8: SEGUIMIENTO DE PEDIDO -->
+                        <div id="screen-8" class="absolute inset-0 bg-slate-50 text-slate-800 flex flex-col z-0 opacity-0 pointer-events-none transition-all duration-300">
+                            <!-- Tracking Header -->
+                            <div class="px-5 py-3 flex justify-between items-center bg-white border-b border-slate-100 shrink-0">
+                                <button onclick="setScreen(2)" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-700 hover:bg-slate-200 transition-all">
+                                    <i class="fa-solid fa-arrow-left text-xs"></i>
+                                </button>
+                                <span class="text-xs font-bold text-slate-800">Seguimiento de pedido</span>
+                                <button onclick="simulateOrderArrival()" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center hover:bg-emerald-100 text-emerald-600 transition-all" title="Avanzar entrega">
+                                    <i class="fa-solid fa-circle-chevron-right text-xs"></i>
+                                </button>
+                            </div>
+
+                            <!-- Tracking Stepper & Map Simulator -->
+                            <div class="flex-1 overflow-y-auto p-4 space-y-4 no-scrollbar">
+                                <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-2xs">
+                                    <div class="flex justify-between items-center mb-3">
+                                        <div>
+                                            <p class="text-[11px] font-semibold text-slate-400">Pedido #RV12345</p>
+                                            <p class="text-xs font-bold text-revive-dark" id="tracking-delivery-status">En camino</p>
+                                        </div>
+                                        <span class="text-[10px] bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded-full flex items-center gap-1">
+                                            <span class="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-ping"></span> Expreso
+                                        </span>
+                                    </div>
+                                    
+                                    <!-- Step Timeline -->
+                                    <div class="space-y-4 relative pl-5 before:content-[''] before:absolute before:left-2 before:top-2 before:bottom-2 before:w-0.5 before:bg-slate-200">
+                                        
+                                        <!-- Step 1: Confirmado -->
+                                        <div class="relative flex justify-between items-start text-xs">
+                                            <span class="absolute -left-[17px] top-1 w-3 h-3 rounded-full bg-revive-brand flex items-center justify-center border-2 border-white ring-2 ring-revive-brand/20"></span>
+                                            <div>
+                                                <p class="font-bold text-slate-800">Pedido confirmado</p>
+                                                <p class="text-[10px] text-slate-400">Hemos recibido tu orden correctamente</p>
+                                            </div>
+                                            <span class="text-[10px] text-slate-500 font-semibold font-mono">10:20 AM</span>
+                                        </div>
+
+                                        <!-- Step 2: Preparando -->
+                                        <div class="relative flex justify-between items-start text-xs">
+                                            <span class="absolute -left-[17px] top-1 w-3 h-3 rounded-full bg-revive-brand flex items-center justify-center border-2 border-white ring-2 ring-revive-brand/20"></span>
+                                            <div>
+                                                <p class="font-bold text-slate-800">Preparando tu pedido</p>
+                                                <p class="text-[10px] text-slate-400">Empaquetando con cuidado natural</p>
+                                            </div>
+                                            <span class="text-[10px] text-slate-500 font-semibold font-mono">10:35 AM</span>
+                                        </div>
+
+                                        <!-- Step 3: En Camino -->
+                                        <div class="relative flex justify-between items-start text-xs">
+                                            <span id="step-3-indicator" class="absolute -left-[17px] top-1 w-3 h-3 rounded-full bg-revive-brand flex items-center justify-center border-2 border-white ring-2 ring-revive-brand/20"></span>
+                                            <div>
+                                                <p class="font-bold text-slate-800" id="step-3-title">En camino</p>
+                                                <p class="text-[10px] text-slate-400" id="step-3-desc">Repartidor en ruta rápida a tu hogar</p>
+                                            </div>
+                                            <span class="text-[10px] text-slate-500 font-semibold font-mono">11:05 AM</span>
+                                        </div>
+
+                                        <!-- Step 4: Entregado -->
+                                        <div class="relative flex justify-between items-start text-xs">
+                                            <span id="step-4-indicator" class="absolute -left-[17px] top-1 w-3 h-3 rounded-full bg-slate-200 border-2 border-white"></span>
+                                            <div>
+                                                <p class="font-bold text-slate-400" id="step-4-title">Entregado</p>
+                                                <p class="text-[10px] text-slate-400">¡Disfruta y recupérate al instante!</p>
+                                            </div>
+                                            <span class="text-[10px] text-slate-400 font-semibold font-mono" id="step-4-time">Pendiente</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Delivery Details -->
+                                <div class="bg-white p-3.5 rounded-xl border border-slate-100 flex gap-3 items-center">
+                                    <div class="w-10 h-10 rounded-full bg-revive-dark text-revive-accent flex items-center justify-center"><i class="fa-solid fa-motorcycle text-sm"></i></div>
+                                    <div class="flex-1 min-w-0">
+                                        <p class="text-xs font-bold text-slate-800">Repartidor asignado</p>
+                                        <p class="text-[10px] text-slate-400">Carlos Mendoza • Moto EX-902</p>
+                                    </div>
+                                    <button onclick="simulateOrderCall()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-revive-brand flex items-center justify-center"><i class="fa-solid fa-phone text-xs"></i></button>
+                                </div>
+                            </div>
+
+                            <!-- Tracking Call to Action (Next Step simulated) -->
+                            <div class="p-4 bg-white border-t border-slate-100 space-y-2 shrink-0">
+                                <button onclick="setScreen(9)" class="w-full bg-revive-brand hover:bg-revive-dark text-white font-bold py-3 px-4 rounded-xl text-xs shadow-md transition-all">
+                                    Ver detalle del pedido / Calificar
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- SCREEN 9: POST-COMPRA / RESEÑA -->
+                        <div id="screen-9" class="absolute inset-0 bg-slate-50 text-slate-800 flex flex-col z-0 opacity-0 pointer-events-none transition-all duration-300">
+                            <!-- Review Header -->
+                            <div class="px-5 py-3 flex justify-between items-center bg-white border-b border-slate-100 shrink-0">
+                                <button onclick="setScreen(2)" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-700 hover:bg-slate-200 transition-all">
+                                    <i class="fa-solid fa-arrow-left text-xs"></i>
+                                </button>
+                                <span class="text-xs font-bold text-slate-800">Calificar Experiencia</span>
+                                <div class="w-8"></div>
+                            </div>
+
+                            <!-- Review Screen Content -->
+                            <div class="flex-1 overflow-y-auto p-5 space-y-5 no-scrollbar text-center">
+                                <div class="space-y-1">
+                                    <h3 class="text-base font-bold text-slate-800">¿Cómo fue tu experiencia?</h3>
+                                    <p class="text-[11px] text-slate-400">Tu opinión nos ayuda a salvar más mañanas.</p>
+                                </div>
+
+                                <!-- Selected Product preview card -->
+                                <div class="bg-white p-3.5 rounded-xl border border-slate-100 shadow-2xs flex items-center gap-3 text-left max-w-xs mx-auto">
+                                    <div class="w-10 h-10 bg-revive-dark/10 rounded-lg flex items-center justify-center">
+                                        <div class="w-4 h-8 bg-revive-dark border border-revive-accent/30 rounded-xs flex items-center justify-center">
+                                            <span class="text-[4px] text-revive-accent font-bold">R</span>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs font-bold text-slate-800">REVIVE Shot</p>
+                                        <p class="text-[10px] text-slate-400">Pedido #RV12345</p>
+                                    </div>
+                                </div>
+
+                                <!-- Star Ratings Container -->
+                                <div class="flex items-center justify-center gap-2 py-3">
+                                    <button onclick="setStars(1)" class="star-btn text-2xl text-slate-300 hover:scale-110 transition-all duration-150"><i class="fa-solid fa-star"></i></button>
+                                    <button onclick="setStars(2)" class="star-btn text-2xl text-slate-300 hover:scale-110 transition-all duration-150"><i class="fa-solid fa-star"></i></button>
+                                    <button onclick="setStars(3)" class="star-btn text-2xl text-slate-300 hover:scale-110 transition-all duration-150"><i class="fa-solid fa-star"></i></button>
+                                    <button onclick="setStars(4)" class="star-btn text-2xl text-slate-300 hover:scale-110 transition-all duration-150"><i class="fa-solid fa-star"></i></button>
+                                    <button onclick="setStars(5)" class="star-btn text-2xl text-slate-300 hover:scale-110 transition-all duration-150"><i class="fa-solid fa-star"></i></button>
+                                </div>
+
+                                <!-- Optional feedback text input -->
+                                <div class="text-left space-y-1">
+                                    <label class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Cuéntanos tu experiencia (opcional)</label>
+                                    <textarea id="review-comment" oninput="updateCharCount()" maxlength="200" rows="3" placeholder="¿Cómo te sentiste al día siguiente de tomar REVIVE?" class="w-full p-3 rounded-xl bg-white border border-slate-200 text-xs focus:ring-1 focus:ring-revive-brand focus:border-revive-brand focus:outline-none resize-none"></textarea>
+                                    <div class="flex justify-end">
+                                        <span class="text-[10px] text-slate-400"><span id="char-counter">0</span>/200</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Review Submit button -->
+                            <div class="p-4 bg-white border-t border-slate-100 shrink-0">
+                                <button onclick="submitReview()" class="w-full bg-revive-brand hover:bg-revive-dark text-white font-bold py-3 px-4 rounded-xl shadow-md text-xs transition-all">
+                                    Enviar reseña
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- SCREEN 10: MODO FIESTA / HERRAMIENTAS -->
+                        <div id="screen-10" class="absolute inset-0 bg-slate-50 text-slate-800 flex flex-col z-0 opacity-0 pointer-events-none transition-all duration-300">
+                            <!-- Party Mode Header -->
+                            <div class="px-5 pt-3 pb-3 bg-revive-dark text-white border-b border-revive-medium flex justify-between items-center shrink-0">
+                                <div>
+                                    <span class="text-[10px] text-revive-accent font-bold uppercase tracking-widest block">HERRAMIENTAS</span>
+                                    <h2 class="text-sm font-bold">Modo Fiesta 🥳</h2>
+                                </div>
+                                <button onclick="setScreen(2)" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/15 text-white">
+                                    <i class="fa-solid fa-house text-xs"></i>
+                                </button>
+                            </div>
+
+                            <!-- Party Mode Contents -->
+                            <div class="flex-1 overflow-y-auto p-4 space-y-4 no-scrollbar">
+                                
+                                <div class="bg-revive-dark/5 p-3 rounded-xl border border-revive-dark/10 text-center">
+                                    <p class="text-xs font-bold text-revive-dark">Disfruta responsablemente</p>
+                                    <p class="text-[10px] text-slate-500 font-light mt-0.5">La prevención es la clave para un mañana perfecto.</p>
+                                </div>
+
+                                <!-- Tools Accordions/Menus -->
+                                <div class="space-y-2">
+                                    <!-- Tool 1: BAC Calculator -->
+                                    <div class="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-2xs">
+                                        <button onclick="toggleFiestaTool('bac-tool')" class="w-full px-4 py-3 flex items-center justify-between text-xs text-slate-800 font-semibold hover:bg-slate-50 transition-all">
+                                            <span class="flex items-center gap-2.5 text-slate-700"><i class="fa-solid fa-calculator text-revive-brand"></i> Calculadora BAC</span>
+                                            <i id="bac-tool-chevron" class="fa-solid fa-chevron-down text-[10px] text-slate-400 transition-transform"></i>
+                                        </button>
+                                        
+                                        <!-- BAC Tool Content Panel -->
+                                        <div id="bac-tool-panel" class="hidden px-4 pb-4 border-t border-slate-100 pt-3 space-y-3 bg-slate-50/50">
+                                            <p class="text-[10px] text-slate-500 leading-snug">Calcula tu nivel estimado de alcohol en sangre (Fórmula de Widmark).</p>
+                                            
+                                            <!-- Weight & Gender -->
+                                            <div class="grid grid-cols-2 gap-2">
+                                                <div>
+                                                    <label class="text-[9px] font-bold text-slate-400 uppercase">Género</label>
+                                                    <select id="bac-gender" class="w-full bg-white border border-slate-200 p-1.5 rounded-lg text-xs focus:outline-none">
+                                                        <option value="male">Masculino</option>
+                                                        <option value="female">Femenino</option>
+                                                    </select>
+                                                </div>
+                                                <div>
+                                                    <label class="text-[9px] font-bold text-slate-400 uppercase">Peso (kg)</label>
+                                                    <input type="number" id="bac-weight" value="70" class="w-full bg-white border border-slate-200 p-1.5 rounded-lg text-xs focus:outline-none">
+                                                </div>
+                                            </div>
+
+                                            <!-- Drinks inputs -->
+                                            <div class="grid grid-cols-2 gap-2">
+                                                <div>
+                                                    <label class="text-[9px] font-bold text-slate-400 uppercase">Vasos Cerveza (5%)</label>
+                                                    <input type="number" id="bac-beer" value="2" min="0" class="w-full bg-white border border-slate-200 p-1.5 rounded-lg text-xs focus:outline-none">
+                                                </div>
+                                                <div>
+                                                    <label class="text-[9px] font-bold text-slate-400 uppercase">Tragos Cortos (40%)</label>
+                                                    <input type="number" id="bac-shots" value="1" min="0" class="w-full bg-white border border-slate-200 p-1.5 rounded-lg text-xs focus:outline-none">
+                                                </div>
+                                            </div>
+
+                                            <div>
+                                                <label class="text-[9px] font-bold text-slate-400 uppercase">Horas desde el 1er trago</label>
+                                                <input type="number" id="bac-hours" value="2" min="0" class="w-full bg-white border border-slate-200 p-1.5 rounded-lg text-xs focus:outline-none">
+                                            </div>
+
+                                            <button onclick="calculateBAC()" class="w-full bg-revive-dark text-white font-bold py-2 rounded-lg text-[11px] transition-all hover:bg-revive-brand">
+                                                Calcular Nivel de Alcohol
+                                            </button>
+
+                                            <!-- Results visual -->
+                                            <div id="bac-result-box" class="hidden p-3 rounded-lg border text-center space-y-1">
+                                                <p class="text-[10px] text-slate-500 uppercase font-bold tracking-wider">Tu nivel de alcohol estimado</p>
+                                                <p class="text-xl font-extrabold" id="bac-result-percentage">0.00%</p>
+                                                <p class="text-[10px] font-semibold" id="bac-result-status">Seguro</p>
+                                                <p class="text-[9px] text-slate-400 font-light" id="bac-result-advice">Puedes manejar sin problemas.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Tool 2: Hydration Tracker -->
+                                    <div class="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-2xs">
+                                        <button onclick="toggleFiestaTool('hydro-tool')" class="w-full px-4 py-3 flex items-center justify-between text-xs text-slate-800 font-semibold hover:bg-slate-50 transition-all">
+                                            <span class="flex items-center gap-2.5 text-slate-700"><i class="fa-solid fa-droplet text-blue-500"></i> Control de Hidratación</span>
+                                            <i id="hydro-tool-chevron" class="fa-solid fa-chevron-down text-[10px] text-slate-400 transition-transform"></i>
+                                        </button>
+                                        
+                                        <div id="hydro-tool-panel" class="hidden px-4 pb-4 border-t border-slate-100 pt-3 space-y-3 bg-slate-50/50 text-center">
+                                            <p class="text-[10px] text-slate-500 leading-snug">Alternar un vaso de agua por cada bebida alcohólica reduce drásticamente los dolores de cabeza de la resaca.</p>
+                                            
+                                            <div class="flex justify-center items-center gap-3">
+                                                <button onclick="updateWater(-1)" class="w-8 h-8 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center font-bold text-sm">-</button>
+                                                <div class="space-y-1">
+                                                    <span class="text-2xl" id="water-cup-emoji">🥛</span>
+                                                    <p class="text-xs font-bold text-slate-700"><span id="water-cups-count">0</span> Vasos hoy</p>
+                                                </div>
+                                                <button onclick="updateWater(1)" class="w-8 h-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-bold text-sm">+</button>
+                                            </div>
+                                            <p class="text-[9px] text-blue-600 font-semibold italic">Objetivo de fiesta: Al menos 4 vasos de agua intermedios.</p>
+                                        </div>
+                                    </div>
+
+                                    <!-- Tool 3: Tips antes de beber -->
+                                    <div class="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-2xs">
+                                        <button onclick="toggleFiestaTool('tips-tool')" class="w-full px-4 py-3 flex items-center justify-between text-xs text-slate-800 font-semibold hover:bg-slate-50 transition-all">
+                                            <span class="flex items-center gap-2.5 text-slate-700"><i class="fa-solid fa-lightbulb text-amber-500"></i> Tips antes de beber</span>
+                                            <i id="tips-tool-chevron" class="fa-solid fa-chevron-down text-[10px] text-slate-400 transition-transform"></i>
+                                        </button>
+                                        <div id="tips-tool-panel" class="hidden px-4 pb-4 border-t border-slate-100 pt-3 text-[10px] text-slate-600 space-y-2 text-left">
+                                            <p class="flex items-start gap-1.5"><span class="text-revive-brand">•</span><strong>Come grasas saludables:</strong> Comer aguacate, nueces o aceite de oliva antes de salir retarda la absorción de alcohol.</p>
+                                            <p class="flex items-start gap-1.5"><span class="text-revive-brand">•</span><strong>Toma tu REVIVE antes:</strong> Prepárate con anticipación ayudando a tu cuerpo a metabolizar toxinas desde el inicio.</p>
+                                            <p class="flex items-start gap-1.5"><span class="text-revive-brand">•</span><strong>Evita mezclar tipos:</strong> Mantenerse con un solo tipo de alcohol facilita el trabajo metabólico hepático.</p>
+                                        </div>
+                                    </div>
+
+                                    <!-- Tool 4: Consejos post-fiesta -->
+                                    <div class="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-2xs">
+                                        <button onclick="toggleFiestaTool('post-tips-tool')" class="w-full px-4 py-3 flex items-center justify-between text-xs text-slate-800 font-semibold hover:bg-slate-50 transition-all">
+                                            <span class="flex items-center gap-2.5 text-slate-700"><i class="fa-solid fa-mug-hot text-revive-medium"></i> Consejos post-fiesta</span>
+                                            <i id="post-tips-tool-chevron" class="fa-solid fa-chevron-down text-[10px] text-slate-400 transition-transform"></i>
+                                        </button>
+                                        <div id="post-tips-tool-panel" class="hidden px-4 pb-4 border-t border-slate-100 pt-3 text-[10px] text-slate-600 space-y-2 text-left">
+                                            <p class="flex items-start gap-1.5"><span class="text-revive-brand">•</span><strong>Duerme con ventilación:</strong> Mantener el oxígeno fluyendo reduce el aturdimiento matinal.</p>
+                                            <p class="flex items-start gap-1.5"><span class="text-revive-brand">•</span><strong>Toma otro REVIVE al despertar:</strong> Recarga electrolitos perdidos y limpia residuos metabólicos restantes.</p>
+                                        </div>
+                                    </div>
+
+                                    <!-- Tool 5: Encuentra Revive cerca -->
+                                    <div class="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-2xs">
+                                        <button onclick="toggleFiestaTool('map-tool')" class="w-full px-4 py-3 flex items-center justify-between text-xs text-slate-800 font-semibold hover:bg-slate-50 transition-all">
+                                            <span class="flex items-center gap-2.5 text-slate-700"><i class="fa-solid fa-map-pin text-red-500"></i> Encuentra Revive cerca</span>
+                                            <i id="map-tool-chevron" class="fa-solid fa-chevron-down text-[10px] text-slate-400 transition-transform"></i>
+                                        </button>
+                                        <div id="map-tool-panel" class="hidden px-4 pb-4 border-t border-slate-100 pt-3 text-center space-y-3 bg-slate-50">
+                                            <div class="h-28 bg-slate-200 rounded-lg flex items-center justify-center relative overflow-hidden border border-slate-300">
+                                                <div class="absolute inset-0 bg-slate-100 opacity-80" style="background-image: radial-gradient(circle, #ddd 10%, transparent 11%), radial-gradient(circle, #ddd 10%, transparent 11%); background-size: 20px 20px;"></div>
+                                                <i class="fa-solid fa-location-dot text-red-600 text-lg absolute top-1/3 left-1/4 animate-bounce"></i>
+                                                <span class="text-[9px] bg-revive-dark text-white px-1.5 py-0.5 rounded absolute top-1/3 left-1/4 translate-y-4 font-bold">Oxxo Miraflores</span>
+
+                                                <i class="fa-solid fa-location-dot text-red-600 text-lg absolute bottom-1/3 right-1/3 animate-bounce"></i>
+                                                <span class="text-[9px] bg-revive-dark text-white px-1.5 py-0.5 rounded absolute bottom-1/3 right-1/3 translate-y-4 font-bold">Tambo San Isidro</span>
+                                            </div>
+                                            <p class="text-[10px] text-slate-500 font-semibold">¡Disponible en Tambo, Oxxo y estaciones Primax!</p>
+                                        </div>
+                                    </div>
+
+                                    <!-- Tool 6: Emergencias -->
+                                    <div class="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-2xs">
+                                        <button onclick="toggleFiestaTool('emergency-tool')" class="w-full px-4 py-3 flex items-center justify-between text-xs text-red-600 font-semibold hover:bg-slate-50 transition-all">
+                                            <span class="flex items-center gap-2.5 text-red-600"><i class="fa-solid fa-circle-exclamation"></i> Emergencias</span>
+                                            <i id="emergency-tool-chevron" class="fa-solid fa-chevron-down text-[10px] text-slate-400 transition-transform"></i>
+                                        </button>
+                                        <div id="emergency-tool-panel" class="hidden px-4 pb-4 border-t border-slate-100 pt-3 space-y-2">
+                                            <div class="grid grid-cols-2 gap-2">
+                                                <a href="tel:116" class="p-2 bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 rounded-lg text-center font-bold text-[10px] transition-all flex items-center justify-center gap-1.5">
+                                                    <i class="fa-solid fa-fire-extinguisher"></i> Bomberos (116)
+                                                </a>
+                                                <a href="tel:106" class="p-2 bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 rounded-lg text-center font-bold text-[10px] transition-all flex items-center justify-center gap-1.5">
+                                                    <i class="fa-solid fa-truck-medical"></i> SAMU (106)
+                                                </a>
+                                            </div>
+                                            <p class="text-[9px] text-slate-400 text-center">Botones de marcado rápido directo en caso de emergencia.</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Water reminder banner -->
+                                <div class="bg-blue-50 text-blue-800 p-3.5 rounded-xl border border-blue-200 text-[11px] font-bold flex justify-between items-center">
+                                    <p>Recuerda hidratarte. Tu cuerpo te lo agradecerá 💧</p>
+                                    <i class="fa-solid fa-glass-water text-sm animate-bounce"></i>
+                                </div>
+
+                            </div>
+
+                            <!-- Bottom Navigation -->
+                            <div class="app-nav shrink-0"></div>
+                        </div>
+
+                    </div>
+
+                    <!-- App Home Indicator Bar -->
+                    <div class="h-6 flex items-center justify-center bg-transparent shrink-0 z-40 select-none">
+                        <div class="w-32 h-1 bg-slate-800 rounded-full"></div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Custom Dialog / Modal Notification overlay -->
+    <div id="custom-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4 z-50 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="bg-slate-900 border border-slate-800 max-w-sm w-full p-6 rounded-2xl text-center space-y-4 shadow-2xl">
+            <div id="modal-icon-wrapper" class="w-12 h-12 rounded-full bg-revive-dark text-revive-accent flex items-center justify-center mx-auto text-xl">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <div class="space-y-1">
+                <h3 id="modal-title" class="text-base font-bold text-white">Éxito</h3>
+                <p id="modal-message" class="text-xs text-slate-400 leading-relaxed">Mensaje de simulación</p>
+            </div>
+            <button onclick="closeCustomModal()" class="w-full bg-revive-brand hover:bg-revive-dark text-white font-bold py-2.5 px-4 rounded-xl text-xs transition-all">
+                Aceptar
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Global State variables for Registered Users
+        // Sissy is registered by default with pre-loaded isolated states
+        let registeredUsers = [
+            {
+                name: 'Sissy',
+                surname: 'García',
+                phone: '987654321',
+                email: 'sissy@email.com',
+                password: '123',
+                points: 120,
+                cart: {
+                    'shot': 1,
+                    'pack3': 1,
+                    'kit': 1
+                },
+                isFav: false,
+                waterCount: 0,
+                orderStatus: 'En camino',
+                trackingStep: 3
+            }
+        ];
+
+        let currentUser = null; // No user logged in by default
+        let activeScreen = 1;
+        let selectedProduct = null;
+        let isFav = false;
+        let starsRating = 0;
+
+        // Custom Product Catalog List with correct data
+        const productsList = {
+            'shot': {
+                id: 'shot',
+                category: 'shots',
+                name: 'REVIVE Shot',
+                price: 11.00,
+                desc: 'Bebida funcional 100% natural que ayuda a tu cuerpo a recuperarse más rápido.',
+                benefits: [
+                    'Extracto de Hovenia Dulcis',
+                    'Curcumina',
+                    'Cardo Mariano',
+                    'Sin cafeína'
+                ]
+            },
+            'pack3': {
+                id: 'pack3',
+                category: 'packs',
+                name: 'Pack x3',
+                price: 29.90,
+                desc: 'Paquete conveniente de tres latas de REVIVE. Ideal para compartir el fin de semana.',
+                benefits: [
+                    'Ahorro del 10%',
+                    'Tres dosis de recuperación rápida',
+                    'Fórmula natural premium'
+                ]
+            },
+            'pack6': {
+                id: 'pack6',
+                category: 'packs',
+                name: 'Pack x6',
+                price: 54.90,
+                desc: 'La protección definitiva para tus fiestas. Mantén tu nevera abastecida y lista.',
+                benefits: [
+                    'Ahorro del 17%',
+                    'Ideal para parrandas grandes',
+                    'Llévalo a todas tus reuniones'
+                ]
+            },
+            'kit': {
+                id: 'kit',
+                category: 'kits',
+                name: 'Kit Fiesta',
+                price: 49.90,
+                desc: 'Combina hidratación, vasos y shots esenciales para la máxima prevención antes y después.',
+                benefits: [
+                    'Incluye accesorios de hidratación',
+                    'Unidades REVIVE premium',
+                    'Bolsa oficial ecológica'
+                ]
+            }
+        };
+
+        // Window onload initializer
+        window.onload = function() {
+            // Setup mobile frame clock dynamically
+            setInterval(updateClock, 1000);
+            updateClock();
+            
+            // Build current catalog view
+            buildCatalog();
+
+            // Set default viewable screen to Splash (Screen 1)
+            setScreen(1);
+        };
+
+        function updateClock() {
+            const now = new Date();
+            let hours = now.getHours();
+            let minutes = now.getMinutes();
+            let ampm = hours >= 12 ? 'PM' : 'AM';
+            hours = hours % 12;
+            hours = hours ? hours : 12; // the hour '0' should be '12'
+            minutes = minutes < 10 ? '0'+minutes : minutes;
+            const timeStr = hours + ':' + minutes + ' ' + ampm;
+            const el = document.getElementById('phone-time');
+            if (el) el.innerText = timeStr;
+        }
+
+        // --- APP NAVIGATION AND SCREEN MANAGER ---
+        function setScreen(num) {
+            activeScreen = num;
+            
+            // Hide all screen divs inside mobile app
+            for(let i=1; i<=12; i++) {
+                const s = document.getElementById(`screen-${i}`);
+                if (s) {
+                    s.classList.add('opacity-0', 'pointer-events-none');
+                    s.classList.remove('z-10');
+                }
+            }
+
+            // Show active screen
+            const activeEl = document.getElementById(`screen-${num}`);
+            if (activeEl) {
+                activeEl.classList.remove('opacity-0', 'pointer-events-none');
+                activeEl.classList.add('z-10');
+            }
+
+            // Generate Navigations for screen that needs bottom nav
+            renderBottomNavs();
+        }
+
+        // --- PASSWORD RECOVERY HANDLER ---
+        function handleForgotPassword() {
+            const emailInput = document.getElementById('login-email').value.trim();
+            if (!emailInput) {
+                showCustomModal("Recuperar contraseña", "Por favor ingresa primero tu correo electrónico en el campo correspondiente para recordarte la contraseña.");
+                return;
+            }
+
+            const user = registeredUsers.find(u => u.email.toLowerCase() === emailInput.toLowerCase());
+            if (user) {
+                showCustomModal("Contraseña Recuperada", `Hola ${user.name}, tu contraseña registrada es: "${user.password}"`);
+            } else {
+                showCustomModal("Correo no encontrado", "No encontramos ninguna cuenta registrada con ese correo electrónico en nuestro sistema.");
+            }
+        }
+
+        // --- AUTH FLOW HANDLERS ---
+        function syncUserUI() {
+            if (!currentUser) return;
+
+            // Sync user general info in layouts
+            document.querySelectorAll('.profile-name').forEach(el => el.innerText = currentUser.name);
+            const profEmail = document.getElementById('profile-email-val');
+            if (profEmail) profEmail.innerText = currentUser.email;
+
+            // Profile photo placeholder
+            const avatarImg = document.getElementById('profile-avatar');
+            if (avatarImg) avatarImg.src = `https://placehold.co/150x150/163f26/d8b257?text=${currentUser.name.substring(0, 2).toUpperCase()}`;
+
+            // Sync user Points
+            const profileVal = document.getElementById('profile-points-val');
+            if (profileVal) profileVal.innerText = currentUser.points;
+
+            // Sync water cups tracker
+            document.getElementById('water-cups-count').innerText = currentUser.waterCount;
+            const cup = document.getElementById('water-cup-emoji');
+            if (currentUser.waterCount === 0) cup.innerText = '🥛';
+            else if (currentUser.waterCount < 3) cup.innerText = '💧';
+            else cup.innerText = '🌊';
+
+            // Sync favorites state
+            isFav = currentUser.isFav;
+            const heart = document.getElementById('fav-heart');
+            if (heart) {
+                if (isFav) {
+                    heart.className = "fa-solid fa-heart text-xs text-red-500 animate-pulse";
+                } else {
+                    heart.className = "fa-regular fa-heart text-xs text-red-500";
+                }
+            }
+
+            // Sync tracking screen status
+            const trStatus = document.getElementById('tracking-delivery-status');
+            if (trStatus) {
+                trStatus.innerText = currentUser.orderStatus;
+                if (currentUser.orderStatus === 'Entregado') {
+                    trStatus.className = 'text-xs font-bold text-revive-brand';
+                } else {
+                    trStatus.className = 'text-xs font-bold text-slate-800';
+                }
+            }
+
+            // Synchronize the timelines steps UI for delivery tracking
+            updateTrackingTimelineUI();
+
+            // Sync Cart UI count/list items
+            updateCartUI();
+        }
+
+        function updateTrackingTimelineUI() {
+            if (!currentUser) return;
+            const step = currentUser.trackingStep;
+            
+            const s4Ind = document.getElementById('step-4-indicator');
+            const s4Title = document.getElementById('step-4-title');
+            const s4Time = document.getElementById('step-4-time');
+            
+            if (step >= 4) {
+                if (s4Ind) s4Ind.className = 'absolute -left-[17px] top-1 w-3 h-3 rounded-full bg-revive-brand flex items-center justify-center border-2 border-white ring-2 ring-revive-brand/20';
+                if (s4Title) s4Title.className = 'font-bold text-slate-800';
+                if (s4Time) s4Time.innerText = '11:23 AM';
+            } else {
+                if (s4Ind) s4Ind.className = 'absolute -left-[17px] top-1 w-3 h-3 rounded-full bg-slate-200 border-2 border-white';
+                if (s4Title) s4Title.className = 'font-bold text-slate-400';
+                if (s4Time) s4Time.innerText = 'Pendiente';
+            }
+        }
+
+        function handleLoginSubmit() {
+            const emailInput = document.getElementById('login-email').value.trim();
+            const passwordInput = document.getElementById('login-password').value.trim();
+
+            if (!emailInput || !passwordInput) {
+                showCustomModal("Campos Incompletos", "Por favor ingresa tu correo y contraseña.");
+                return;
+            }
+
+            // Search user in memory
+            const user = registeredUsers.find(u => u.email.toLowerCase() === emailInput.toLowerCase() && u.password === passwordInput);
+
+            if (user) {
+                // Successful Login
+                currentUser = user;
+                
+                // Clear input fields safely
+                document.getElementById('login-email').value = '';
+                document.getElementById('login-password').value = '';
+
+                showCustomModal("¡Ingreso Exitoso!", `Bienvenido de vuelta, ${user.name}.`);
+                
+                // Synchronize isolated multi-user states to viewports
+                syncUserUI();
+                
+                setScreen(2); // Go directly to Home (Screen 2)
+            } else {
+                showCustomModal("Error de Acceso", "Usuario no registrado o credenciales inválidas. Por favor, regístrate primero.");
+            }
+        }
+
+        function handleRegisterSubmit() {
+            const name = document.getElementById('reg-name').value.trim();
+            const surname = document.getElementById('reg-surname').value.trim();
+            const phone = document.getElementById('reg-phone').value.trim();
+            const email = document.getElementById('reg-email').value.trim();
+            const password = document.getElementById('reg-password').value;
+            const confirmPassword = document.getElementById('reg-confirm-password').value;
+
+            // Validation
+            if (!name || !surname || !phone || !email || !password || !confirmPassword) {
+                showCustomModal("Campos Incompletos", "Por favor completa todos los campos del formulario.");
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                showCustomModal("Contraseña Incorrecta", "Las contraseñas ingresadas no coinciden.");
+                return;
+            }
+
+            // Check if email already exists
+            const userExists = registeredUsers.some(u => u.email.toLowerCase() === email.toLowerCase());
+            if (userExists) {
+                showCustomModal("Correo Duplicado", "Este correo electrónico ya se encuentra registrado.");
+                return;
+            }
+
+            // Save user in-memory array with isolated clean states initialized
+            const newUser = { 
+                name, 
+                surname, 
+                phone, 
+                email, 
+                password,
+                points: 0,
+                cart: {},
+                isFav: false,
+                waterCount: 0,
+                orderStatus: 'Pendiente',
+                trackingStep: 1
+            };
+            registeredUsers.push(newUser);
+
+            // Clear registration inputs
+            document.getElementById('reg-name').value = '';
+            document.getElementById('reg-surname').value = '';
+            document.getElementById('reg-phone').value = '';
+            document.getElementById('reg-email').value = '';
+            document.getElementById('reg-password').value = '';
+            document.getElementById('reg-confirm-password').value = '';
+
+            showCustomModal("¡Registro Exitoso!", "Tu cuenta de REVIVER ha sido creada. Ahora puedes iniciar sesión.");
+            setScreen(11); // Send back to Login screen (Screen 11)
+        }
+
+        function handleLogout() {
+            currentUser = null;
+            showCustomModal("Sesión Cerrada", "Has cerrado tu sesión correctamente. ¡Vuelve pronto!");
+            setScreen(1); // Send to Splash screen (Screen 1)
+        }
+
+        // Render dynamic bottom nav template for screen 2,3,4,5
+        function renderBottomNavs() {
+            const navElements = document.querySelectorAll('.app-nav');
+            const cartCount = getCartCount();
+
+            navElements.forEach(el => {
+                el.innerHTML = `
+                    <div class="bg-white border-t border-slate-100 py-2 px-4 flex justify-between items-center text-[10px] text-slate-400">
+                        <button onclick="setScreen(2)" class="flex flex-col items-center gap-1 ${activeScreen === 2 ? 'text-revive-brand font-bold' : 'hover:text-slate-600'}">
+                            <i class="fa-solid fa-house text-sm"></i>
+                            <span>Inicio</span>
+                        </button>
+                        <button onclick="setScreen(3)" class="flex flex-col items-center gap-1 ${activeScreen === 3 || activeScreen === 4 ? 'text-revive-brand font-bold' : 'hover:text-slate-600'}">
+                            <i class="fa-solid fa-store text-sm"></i>
+                            <span>Tienda</span>
+                        </button>
+                        <button onclick="setScreen(6)" class="flex flex-col items-center gap-1 relative ${activeScreen === 6 ? 'text-revive-brand font-bold' : 'hover:text-slate-600'}">
+                            <i class="fa-solid fa-cart-shopping text-sm"></i>
+                            <span>Carrito</span>
+                            ${cartCount > 0 ? `<span class="absolute -top-1 -right-2 bg-revive-brand text-white text-[8px] font-bold w-4 h-4 rounded-full flex items-center justify-center">${cartCount}</span>` : ''}
+                        </button>
+                        <button onclick="setScreen(10)" class="flex flex-col items-center gap-1 ${activeScreen === 10 ? 'text-revive-brand font-bold' : 'hover:text-slate-600'}">
+                            <i class="fa-solid fa-wand-magic-sparkles text-sm"></i>
+                            <span>Modo Fiesta</span>
+                        </button>
+                        <button onclick="setScreen(5)" class="flex flex-col items-center gap-1 ${activeScreen === 5 ? 'text-revive-brand font-bold' : 'hover:text-slate-600'}">
+                            <i class="fa-solid fa-user text-sm"></i>
+                            <span>Perfil</span>
+                        </button>
+                    </div>
+                `;
+            });
+        }
+
+        // --- CATALOGO Y TIENDA ---
+        function buildCatalog() {
+            const grid = document.getElementById('shop-items-grid');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            for (const key in productsList) {
+                const prod = productsList[key];
+                
+                // Set images or placeholders depending on context
+                let itemImgMarkup = '';
+                if (prod.id === 'shot') {
+                    itemImgMarkup = `
+                        <div class="w-8 h-16 bg-revive-dark border border-revive-accent/30 rounded-md flex flex-col justify-between items-center p-1 relative shadow-inner">
+                            <span class="text-[5px] text-revive-accent font-bold tracking-widest">R</span>
+                            <span class="text-[4px] text-white">REVIVE</span>
+                        </div>
+                    `;
+                } else if (prod.id === 'pack3') {
+                    itemImgMarkup = `
+                        <div class="flex gap-0.5 justify-center items-center">
+                            <div class="w-5 h-10 bg-revive-medium border border-revive-accent/20 rounded-xs transform -rotate-6"></div>
+                            <div class="w-6 h-12 bg-revive-dark border border-revive-accent/30 rounded-xs z-10 shadow"></div>
+                            <div class="w-5 h-10 bg-revive-medium border border-revive-accent/20 rounded-xs transform rotate-6"></div>
+                        </div>
+                    `;
+                } else if (prod.id === 'pack6') {
+                    itemImgMarkup = `
+                        <div class="grid grid-cols-3 gap-0.5 items-end">
+                            <div class="w-4 h-9 bg-revive-medium rounded-xs"></div>
+                            <div class="w-4 h-10 bg-revive-dark rounded-xs z-10"></div>
+                            <div class="w-4 h-9 bg-revive-medium rounded-xs"></div>
+                        </div>
+                    `;
+                } else {
+                    itemImgMarkup = `
+                        <div class="w-12 h-12 rounded bg-revive-dark flex items-center justify-center text-revive-accent text-lg"><i class="fa-solid fa-gift"></i></div>
+                    `;
+                }
+
+                grid.innerHTML += `
+                    <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-2xs relative flex flex-col justify-between product-item-card" data-category="${prod.category}">
+                        <div onclick="goToDetail('${prod.id}')" class="cursor-pointer">
+                            <div class="h-24 bg-slate-50 rounded-lg flex items-center justify-center mb-2 relative overflow-hidden p-1">
+                                ${itemImgMarkup}
+                            </div>
+                            <h4 class="text-xs font-bold text-slate-800 leading-tight">${prod.name}</h4>
+                            <p class="text-[9px] text-slate-500 line-clamp-1 mb-2">${prod.desc}</p>
+                        </div>
+                        <div class="flex justify-between items-center mt-auto">
+                            <span class="text-xs font-bold text-revive-dark">S/ ${prod.price.toFixed(2)}</span>
+                            <button onclick="addToCart('${prod.id}', 1, event)" class="w-6 h-6 rounded-full bg-revive-brand text-white flex items-center justify-center hover:bg-revive-dark text-xs font-bold transition-all"><i class="fa-solid fa-plus"></i></button>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        // Filter products in Catalog screen
+        function filterCategory(cat, btn) {
+            document.querySelectorAll('.category-pill').forEach(pill => {
+                pill.classList.remove('bg-revive-dark', 'text-white');
+                pill.classList.add('bg-slate-100', 'text-slate-600');
+            });
+            btn.classList.remove('bg-slate-100', 'text-slate-600');
+            btn.classList.add('bg-revive-dark', 'text-white');
+
+            const items = document.querySelectorAll('.product-item-card');
+            items.forEach(item => {
+                if (cat === 'all' || item.getAttribute('data-category') === cat) {
+                    item.classList.remove('hidden');
+                } else {
+                    item.classList.add('hidden');
+                }
+            });
+        }
+
+        // Simple text search filter
+        function filterProducts() {
+            const query = document.getElementById('shop-search').value.toLowerCase();
+            const items = document.querySelectorAll('.product-item-card');
+            items.forEach(item => {
+                const title = item.querySelector('h4').innerText.toLowerCase();
+                if (title.includes(query)) {
+                    item.classList.remove('hidden');
+                } else {
+                    item.classList.add('hidden');
+                }
+            });
+        }
+
+        // --- PRODUCT DETAIL PAGE ---
+        function goToDetail(id) {
+            selectedProduct = productsList[id];
+            
+            const detailContainer = document.getElementById('detail-content');
+            if (!detailContainer) return;
+            
+            let bulletPoints = '';
+            selectedProduct.benefits.forEach(benefit => {
+                bulletPoints += `
+                    <div class="flex items-center gap-2 text-xs text-slate-600">
+                        <i class="fa-solid fa-circle-check text-revive-brand text-xs"></i>
+                        <span>${benefit}</span>
+                    </div>
+                `;
+            });
+
+            // Set images or placeholders depending on ID
+            let prodGraphicHtml = '';
+            if (id === 'shot') {
+                prodGraphicHtml = `
+                    <div class="w-16 h-32 bg-revive-dark border-2 border-revive-accent/30 rounded-xl flex flex-col justify-between items-center p-2 relative shadow-lg">
+                        <span class="text-xs text-revive-accent font-bold tracking-widest mt-2">R</span>
+                        <span class="text-[8px] text-white tracking-widest font-bold mb-4">REVIVE</span>
+                    </div>
+                `;
+            } else {
+                prodGraphicHtml = `
+                    <div class="w-24 h-24 rounded-2xl bg-revive-dark text-revive-accent flex items-center justify-center text-4xl shadow-md"><i class="fa-solid fa-box"></i></div>
+                `;
+            }
+
+            detailContainer.innerHTML = `
+                <!-- Product Showcase Image -->
+                <div class="bg-white rounded-2xl p-6 flex items-center justify-center border border-slate-100 shadow-2xs">
+                    ${prodGraphicHtml}
+                </div>
+
+                <!-- Text metadata -->
+                <div class="space-y-1">
+                    <h2 class="text-lg font-extrabold text-slate-800">${selectedProduct.name}</h2>
+                    <p class="text-sm font-extrabold text-revive-brand">S/ ${selectedProduct.price.toFixed(2)}</p>
+                </div>
+
+                <!-- Description -->
+                <div class="space-y-1">
+                    <p class="text-xs text-slate-500 leading-relaxed">${selectedProduct.desc}</p>
+                </div>
+
+                <!-- Benefits Checkbox Grid -->
+                <div class="space-y-2 bg-white p-3.5 rounded-xl border border-slate-100">
+                    <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Beneficios clave</p>
+                    <div class="grid grid-cols-1 gap-1.5">
+                        ${bulletPoints}
+                    </div>
+                </div>
+
+                <!-- Add options row -->
+                <div class="flex items-center justify-between gap-4 pt-3 border-t border-slate-200">
+                    <div class="flex items-center bg-slate-200 rounded-lg p-1 gap-3">
+                        <button onclick="updateDetailQty(-1)" class="w-6 h-6 rounded bg-white flex items-center justify-center font-bold text-xs hover:bg-slate-100">-</button>
+                        <span id="detail-qty-num" class="text-xs font-bold w-4 text-center">1</span>
+                        <button onclick="updateDetailQty(1)" class="w-6 h-6 rounded bg-white flex items-center justify-center font-bold text-xs hover:bg-slate-100">+</button>
+                    </div>
+
+                    <button onclick="addDetailToCart()" class="flex-1 bg-revive-brand hover:bg-revive-dark text-white font-bold py-3 px-4 rounded-xl text-xs transition-all flex items-center justify-center gap-2">
+                        Agregar al carrito <i class="fa-solid fa-cart-plus"></i>
+                    </button>
+                </div>
+            `;
+
+            // Pull active state from user
+            if (currentUser) {
+                isFav = currentUser.isFav;
+                const heart = document.getElementById('fav-heart');
+                if (heart) {
+                    if (isFav) {
+                        heart.className = "fa-solid fa-heart text-xs text-red-500 animate-pulse";
+                    } else {
+                        heart.className = "fa-regular fa-heart text-xs text-red-500";
+                    }
+                }
+            }
+
+            setScreen(4);
+        }
+
+        function updateDetailQty(val) {
+            const el = document.getElementById('detail-qty-num');
+            if (!el) return;
+            let current = parseInt(el.innerText);
+            current += val;
+            if (current < 1) current = 1;
+            el.innerText = current;
+        }
+
+        function addDetailToCart() {
+            const qty = parseInt(document.getElementById('detail-qty-num').innerText);
+            addToCart(selectedProduct.id, qty);
+        }
+
+        // --- CART OPERATIONS (Isolated State) ---
+        function addToCart(id, qty, event) {
+            if (event) event.stopPropagation(); // prevent catalog triggers
+            
+            if (!currentUser) {
+                showCustomModal("Acceso requerido", "Debes registrarte e ingresar para agregar productos a tu carrito.");
+                setScreen(11);
+                return;
+            }
+
+            if (currentUser.cart[id]) {
+                currentUser.cart[id] += qty;
+            } else {
+                currentUser.cart[id] = qty;
+            }
+
+            updateCartUI();
+            playCartChime();
+
+            showCustomModal("Producto Añadido", `Agregaste ${qty}x ${productsList[id].name} al carrito.`);
+        }
+
+        function playCartChime() {
+            try {
+                const actx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = actx.createOscillator();
+                const gain = actx.createGain();
+                osc.connect(gain);
+                gain.connect(actx.destination);
+                osc.frequency.setValueAtTime(587.33, actx.currentTime); // D5
+                osc.frequency.setValueAtTime(880, actx.currentTime + 0.1); // A5
+                gain.gain.setValueAtTime(0.15, actx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, actx.currentTime + 0.3);
+                osc.start();
+                osc.stop(actx.currentTime + 0.35);
+            } catch(e) {}
+        }
+
+        function getCartCount() {
+            if (!currentUser) return 0;
+            let count = 0;
+            for (const key in currentUser.cart) {
+                count += currentUser.cart[key];
+            }
+            return count;
+        }
+
+        function updateCartUI() {
+            const count = getCartCount();
+            
+            // Sync counts with debug elements if present
+            const pillLeft = document.getElementById('cart-pill-left');
+            if (pillLeft) {
+                if (count > 0) {
+                    pillLeft.innerText = count;
+                    pillLeft.classList.remove('hidden');
+                } else {
+                    pillLeft.classList.add('hidden');
+                }
+            }
+
+            const stateCount = document.getElementById('state-cart-count');
+            if (stateCount) stateCount.innerText = count;
+
+            // Re-render mobile navigation layout to update cart count badge
+            renderBottomNavs();
+
+            // Populate shopping cart screen
+            const listContainer = document.getElementById('cart-list-container');
+            if (!listContainer) return;
+
+            if (!currentUser || count === 0) {
+                listContainer.innerHTML = `
+                    <div class="h-64 flex flex-col items-center justify-center text-center p-6 space-y-3">
+                        <div class="w-14 h-14 rounded-full bg-slate-100 flex items-center justify-center text-slate-300 text-2xl"><i class="fa-solid fa-cart-arrow-down"></i></div>
+                        <div>
+                            <p class="text-xs font-bold text-slate-700">Tu carrito está vacío</p>
+                            <p class="text-[10px] text-slate-400">¡Explora la tienda y agrega tus REVIVE hoy!</p>
+                        </div>
+                        <button onclick="setScreen(3)" class="bg-revive-brand hover:bg-revive-dark text-white font-bold py-2 px-4 rounded-lg text-[10px]">Ir a Tienda</button>
+                    </div>
+                `;
+                document.getElementById('cart-subtotal').innerText = 'S/ 0.00';
+                document.getElementById('cart-total').innerText = 'S/ 0.00';
+                
+                const stateTotal = document.getElementById('state-cart-total');
+                if (stateTotal) stateTotal.innerText = 'S/ 0.00';
+                return;
+            }
+
+            listContainer.innerHTML = '';
+            let subtotal = 0;
+
+            for (const key in currentUser.cart) {
+                const qty = currentUser.cart[key];
+                const prod = productsList[key];
+                const itemTotal = prod.price * qty;
+                subtotal += itemTotal;
+
+                listContainer.innerHTML += `
+                    <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-2xs flex items-center gap-3">
+                        <div class="w-10 h-10 bg-revive-dark/10 rounded-lg flex items-center justify-center shrink-0">
+                            <span class="text-xs font-bold text-revive-dark font-serif">R</span>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="text-xs font-bold text-slate-800 truncate">${prod.name}</p>
+                            <p class="text-[10px] text-slate-500">S/ ${prod.price.toFixed(2)} c/u</p>
+                        </div>
+                        
+                        <div class="flex items-center bg-slate-100 rounded-lg p-0.5 gap-2">
+                            <button onclick="changeCartQty('${key}', -1)" class="w-5 h-5 rounded bg-white flex items-center justify-center text-[10px] font-bold shadow-2xs">-</button>
+                            <span class="text-[10px] font-bold w-3 text-center">${qty}</span>
+                            <button onclick="changeCartQty('${key}', 1)" class="w-5 h-5 rounded bg-white flex items-center justify-center text-[10px] font-bold shadow-2xs">+</button>
+                        </div>
+
+                        <span class="text-xs font-bold text-slate-800 w-16 text-right">S/ ${itemTotal.toFixed(2)}</span>
+                    </div>
+                `;
+            }
+
+            const shipping = 6.90;
+            const total = subtotal + shipping;
+
+            document.getElementById('cart-subtotal').innerText = `S/ ${subtotal.toFixed(2)}`;
+            document.getElementById('cart-total').innerText = `S/ ${total.toFixed(2)}`;
+            
+            // Sync with payment displays
+            const stateTotal = document.getElementById('state-cart-total');
+            if (stateTotal) stateTotal.innerText = `S/ ${total.toFixed(2)}`;
+            
+            const pAmtLabel = document.getElementById('payment-amount-label');
+            if (pAmtLabel) pAmtLabel.innerText = total.toFixed(2);
+        }
+
+        function changeCartQty(key, delta) {
+            if (!currentUser || !currentUser.cart[key]) return;
+            currentUser.cart[key] += delta;
+            if (currentUser.cart[key] <= 0) {
+                delete currentUser.cart[key];
+            }
+            updateCartUI();
+        }
+
+        function clearCart() {
+            if (!currentUser) return;
+            currentUser.cart = {};
+            updateCartUI();
+            showCustomModal("Carrito Vacío", "Todos los productos han sido retirados.");
+        }
+
+        function checkoutCart() {
+            if (!currentUser || getCartCount() === 0) {
+                showCustomModal("Error", "Debes tener al menos un producto en tu carrito.");
+                return;
+            }
+            setScreen(7);
+        }
+
+        // --- PAYMENT WORKFLOW SIMULATOR ---
+        function processPayment() {
+            if (!currentUser) return;
+            const btn = document.getElementById('pay-cta-btn');
+            const originalText = btn.innerHTML;
+            
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner animate-spin mr-2"></i> Procesando Pago...`;
+
+            // Payment Sound tone
+            try {
+                const actx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = actx.createOscillator();
+                osc.connect(actx.destination);
+                osc.frequency.setValueAtTime(440, actx.currentTime);
+                osc.start();
+                osc.stop(actx.currentTime + 0.1);
+            } catch(e) {}
+
+            setTimeout(() => {
+                btn.disabled = false;
+                btn.innerHTML = originalText;
+                
+                // Success modal notification
+                showCustomModal("¡Pago Exitoso!", "Tu pago ha sido validado. Tu pedido #RV12345 se encuentra en camino.");
+                
+                // Clear cart data under active user and set order tracking
+                currentUser.cart = {};
+                currentUser.orderStatus = 'En camino';
+                currentUser.trackingStep = 3;
+
+                updateCartUI();
+                syncUserUI();
+
+                // Go to step tracking
+                setScreen(8);
+            }, 1800);
+        }
+
+        // --- ORDER TRACKING SIMULATOR ---
+        function simulateOrderArrival() {
+            if (!currentUser) return;
+
+            currentUser.orderStatus = 'Entregado';
+            currentUser.trackingStep = 4;
+            
+            syncUserUI();
+
+            showCustomModal("Pedido Entregado", "Simulación completa: ¡El repartidor ha llegado con tus bebidas REVIVE!");
+        }
+
+        function simulateOrderCall() {
+            showCustomModal("Llamando repartidor...", "Llamando a Carlos Mendoza (Repartidor Revive) al +51 987 654 321");
+        }
+
+        function toggleFav() {
+            if (!currentUser) return;
+            currentUser.isFav = !currentUser.isFav;
+            isFav = currentUser.isFav;
+            const heart = document.getElementById('fav-heart');
+            if (heart) {
+                if (isFav) {
+                    heart.className = "fa-solid fa-heart text-xs text-red-500 animate-pulse";
+                } else {
+                    heart.className = "fa-regular fa-heart text-xs text-red-500";
+                }
+            }
+        }
+
+        function shareProduct() {
+            if (!selectedProduct) return;
+            showCustomModal("Compartir enlace", `Copiado al portapapeles: revive.pe/producto/${selectedProduct.id}`);
+        }
+
+        // --- POST-PURCHASE REVIEWS ---
+        function setStars(num) {
+            starsRating = num;
+            const btns = document.querySelectorAll('.star-btn');
+            btns.forEach((btn, idx) => {
+                if (idx < num) {
+                    btn.className = "star-btn text-2xl text-revive-accent hover:scale-110 transition-all duration-150";
+                } else {
+                    btn.className = "star-btn text-2xl text-slate-300 hover:scale-110 transition-all duration-150";
+                }
+            });
+        }
+
+        function updateCharCount() {
+            const comment = document.getElementById('review-comment').value;
+            const counter = document.getElementById('char-counter');
+            if (counter) counter.innerText = comment.length;
+        }
+
+        function submitReview() {
+            if (!currentUser) return;
+
+            if (starsRating === 0) {
+                showCustomModal("Calificación Requerida", "Por favor selecciona al menos una estrella de calificación.");
+                return;
+            }
+            showCustomModal("¡Reseña Envíada!", `Gracias por calificar con ${starsRating} estrellas. Hemos sumado +20 Puntos Reviver a tu cuenta.`);
+            
+            // Add rewards and isolate
+            currentUser.points += 20;
+            
+            const profileVal = document.getElementById('profile-points-val');
+            if (profileVal) profileVal.innerText = currentUser.points;
+
+            // Clean review inputs
+            setStars(0);
+            document.getElementById('review-comment').value = '';
+            
+            const counter = document.getElementById('char-counter');
+            if (counter) counter.innerText = 0;
+
+            setScreen(2); // Go Home
+        }
+
+        // --- PARTY MODE (BAC TOOL & ACCORDION) ---
+        function toggleFiestaTool(id) {
+            const panel = document.getElementById(`${id}-panel`);
+            const chevron = document.getElementById(`${id}-chevron`);
+            if (!panel) return;
+            
+            const isHidden = panel.classList.contains('hidden');
+            
+            if (isHidden) {
+                panel.classList.remove('hidden');
+                if (chevron) chevron.classList.add('rotate-180');
+            } else {
+                panel.classList.add('hidden');
+                if (chevron) chevron.classList.remove('rotate-180');
+            }
+        }
+
+        // Functional BAC Blood Alcohol concentration Calculator
+        function calculateBAC() {
+            const gender = document.getElementById('bac-gender').value;
+            const weight = parseFloat(document.getElementById('bac-weight').value) || 70;
+            const beer = parseInt(document.getElementById('bac-beer').value) || 0;
+            const shots = parseInt(document.getElementById('bac-shots').value) || 0;
+            const hours = parseFloat(document.getElementById('bac-hours').value) || 0;
+
+            const standardDrinks = beer + shots;
+            const alcoholGrams = standardDrinks * 14;
+
+            const r = gender === 'female' ? 0.60 : 0.73;
+
+            // Widmark formula
+            let bac = (alcoholGrams / (weight * 1000 * r)) * 100;
+
+            const elimination = hours * 0.015;
+            bac = bac - elimination;
+            if (bac < 0) bac = 0;
+
+            // Show results visual panel inside simulator
+            const resultBox = document.getElementById('bac-result-box');
+            const percentLabel = document.getElementById('bac-result-percentage');
+            const statusLabel = document.getElementById('bac-result-status');
+            const adviceLabel = document.getElementById('bac-result-advice');
+
+            resultBox.classList.remove('hidden');
+            percentLabel.innerText = `${bac.toFixed(3)}%`;
+
+            if (bac === 0) {
+                resultBox.className = "p-3 rounded-xl border border-slate-200 text-center space-y-1 bg-white";
+                statusLabel.innerText = "Limpio / Sobrio";
+                statusLabel.className = "text-[10px] font-extrabold text-slate-500 uppercase tracking-widest";
+                adviceLabel.innerText = "No se detecta alcohol metabólico en la muestra. ¡Listo!";
+            } else if (bac < 0.05) {
+                resultBox.className = "p-3 rounded-xl border border-emerald-200 text-center space-y-1 bg-emerald-50";
+                statusLabel.innerText = "Bajo Control";
+                statusLabel.className = "text-[10px] font-extrabold text-emerald-700 uppercase tracking-widest";
+                adviceLabel.innerText = "Límite legal permitido. Puedes manejar pero con máxima precaución.";
+            } else if (bac < 0.08) {
+                resultBox.className = "p-3 rounded-xl border border-amber-200 text-center space-y-1 bg-amber-50";
+                statusLabel.innerText = "Alerta / Con Cuidado";
+                statusLabel.className = "text-[10px] font-extrabold text-amber-700 uppercase tracking-widest";
+                adviceLabel.innerText = "Límite rozando el nivel no permitido de tránsito en Perú. ¡Mejor toma un taxi!";
+            } else {
+                resultBox.className = "p-3 rounded-xl border border-red-200 text-center space-y-1 bg-red-50";
+                statusLabel.innerText = "Peligro / No Conducir";
+                statusLabel.className = "text-[10px] font-extrabold text-red-700 uppercase tracking-widest";
+                adviceLabel.innerText = "Nivel ilegal de intoxicación al volante. Toma mucha agua y una lata de REVIVE.";
+            }
+        }
+
+        function updateWater(delta) {
+            if (!currentUser) return;
+            currentUser.waterCount += delta;
+            if (currentUser.waterCount < 0) currentUser.waterCount = 0;
+            
+            document.getElementById('water-cups-count').innerText = currentUser.waterCount;
+
+            const cup = document.getElementById('water-cup-emoji');
+            if (currentUser.waterCount === 0) cup.innerText = '🥛';
+            else if (currentUser.waterCount < 3) cup.innerText = '💧';
+            else cup.innerText = '🌊';
+        }
+
+        // --- CUSTOM APP DIALOG MODAL ---
+        function showCustomModal(title, message) {
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-message').innerText = message;
+            
+            const modal = document.getElementById('custom-modal');
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+        }
+
+        function closeCustomModal() {
+            const modal = document.getElementById('custom-modal');
+            modal.classList.add('opacity-0', 'pointer-events-none');
+        }
+
+        function showAppNotification() {
+            showCustomModal("Notificaciones", "¡Buenas noticias! Tu pedido se encuentra próximo a ser despachado por nuestro repartidor.");
+        }
+
+        function showProfileToast(opt) {
+            showCustomModal("Mi Perfil", `Accediendo a la sección de: ${opt}. Opción funcional simulada para el prototipo.`);
+        }
+
+        function showConfigModal() {
+            showCustomModal("Ajustes del perfil", "Configuración de cuenta, seguridad e idioma.");
+        }
+    </script>
+
+</body>
+</html>
+```
+eof
